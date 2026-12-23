@@ -23,7 +23,7 @@ visualizes substation topology from SCL configuration files.
 | 1 — Parser | Parse raw GOOSE frames (`EtherType 0x88B8`, `stNum`/`sqNum`, `allData`) with scapy + unit tests | ✅ done |
 | 2 — Latency lab | Multicast simulation, end-to-end latency/jitter histograms, `timeAllowedToLive` supervision | ✅ done |
 | 3 — SCL graph | Parse substation SCL files, draw the topology with networkx | ✅ done |
-| 4 — Report | 3–5 page report + demo video | ⬜ not started |
+| 4 — Report | 3–5 page report + demo video | ✅ done ([report.md](docs/report.md)) |
 
 ## Layout
 
@@ -41,7 +41,7 @@ goose-lab/
 ```bash
 python -m venv venv
 # Windows: venv\Scripts\activate   |   Linux: source venv/bin/activate
-pip install -r requirements.txt   # coming soon
+pip install -r requirements.txt
 ```
 
 (Windows needs [Npcap](https://nmap.org/npcap/) in WinPcap-compatible mode

@@ -1,0 +1,4 @@
+scapy>=2.7.0
+matplotlib>=3.11.2
+networkx>=3.7
+pytest>=9.2.0
