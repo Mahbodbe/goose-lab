@@ -47,6 +47,18 @@ pip install -r requirements.txt   # coming soon
 (Windows needs [Npcap](https://nmap.org/npcap/) in WinPcap-compatible mode
 for scapy to see the network card.)
 
+### Sample Captures & Running Tests
+
+`.pcap` files are ignored by `.gitignore`, so before running the unit tests:
+
+1. Download [`GOOSE.pcap`](https://github.com/ITI/ICS-Security-Tools/blob/master/pcaps/IEC61850/GOOSE/GOOSE.pcap) from `ITI/ICS-Security-Tools` and place it at `frames/GOOSE.pcap`.
+2. (Optional) Place any non-GOOSE capture at `frames/first.pcap` for the negative filter tests.
+3. Run:
+
+```bash
+python -m pytest -v
+```
+
 ## Author
 
 **Mahbod BemaniCham** — B.Sc. Electrical Engineering (Control), Amirkabir
