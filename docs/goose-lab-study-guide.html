@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزوه‌ی خودآموز جامع goose-lab — تحلیل پروتکل IEC 61850 / GOOSE از صفر تا پیاده‌سازی</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-2: #efefef;
+      --ink: #111111;
+      --ink-muted: #4a4a4a;
+      --border: #222222;
+      --border-light: #cfcfcf;
+      --code-bg: #f2f2f2;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --surface-2: #222222;
+      --ink: #efefef;
+      --ink-muted: #b5b5b5;
+      --border: #d8d8d8;
+      --border-light: #3a3a3a;
+      --code-bg: #1e1e1e;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "B Nazanin", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+      font-size: 18px;
+      line-height: 1.95;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .topbar-meta {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-2);
+    }
+
+    header.hero {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin: 42px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.24rem;
+      margin: 26px 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-right: 26px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Times New Roman", "Segoe UI", sans-serif;
+    }
+
+    code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      border: 1px solid var(--border-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .hex-box {
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      background: var(--code-bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 20px 0 34px;
+    }
+
+    .toc-title {
+      font-weight: bold;
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .toc ol {
+      margin: 0;
+      columns: 2;
+      column-gap: 28px;
+    }
+
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--ink-muted);
+    }
+
+    .toc a:hover {
+      border-bottom-style: solid;
+    }
+
+    .callout {
+      background: var(--surface);
+      border-right: 4px solid var(--border);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      border-left: 1px solid var(--border-light);
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 4px;
+    }
+
+    .callout-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-light);
+      padding: 9px 12px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: bold;
+      border-bottom: 2px solid var(--border);
+    }
+
+    figure {
+      margin: 22px 0;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    svg text {
+      fill: var(--ink);
+      font-family: "B Nazanin", Tahoma, sans-serif;
+    }
+
+    svg .mono {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    svg .box {
+      fill: var(--bg);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+
+    svg .box-shade {
+      fill: var(--surface-2);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+
+    svg .line {
+      stroke: var(--border);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-right: 4px;
+    }
+
+    .checklist li::before {
+      content: "☐ ";
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .toc ol { columns: 1; }
+      body { font-size: 17px; }
+      .container { padding: 18px 14px 60px; }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff !important;
+        --surface: #f7f7f7 !important;
+        --surface-2: #eaeaea !important;
+        --ink: #000000 !important;
+        --ink-muted: #333333 !important;
+        --border: #000000 !important;
+        --border-light: #888888 !important;
+        --code-bg: #f4f4f4 !important;
+      }
+      .theme-btn { display: none !important; }
+      body { font-size: 12pt; line-height: 1.75; }
+      h2 { page-break-after: avoid; }
+      figure, .callout, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="topbar-meta">
+        پروژه‌ی <span class="ltr">goose-lab</span> · راهنمای خودآموز مهندسی (بدون کد آماده) · استاندارد <span class="ltr">IEC 61850-8-1</span>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle">تغییر تم (روشن / تیره)</button>
+    </div>
+
+    <header class="hero">
+      <h1>جزوه‌ی خودآموز جامع <span class="ltr">goose-lab</span></h1>
+      <p class="subtitle">
+        از «پست برق دیجیتال اصلاً چیه؟» تا تشریح بیت‌به‌بیت فریم <span class="ltr">GOOSE</span>، رمزگشایی <span class="ltr">ASN.1 BER</span>، تحلیل تأخیر و فایل‌های <span class="ltr">SCL</span> — طوری که خودت قدم‌به‌قدم کل پروژه را بدون کپی‌کردن کد پیاده‌سازی کنی.
+      </p>
+      <div class="callout">
+        <div class="callout-title">قانون طلایی این جزوه</div>
+        در این جزوه <strong>هیچ کد پایتون آماده‌ای</strong> وجود ندارد؛ به‌جای آن، تمام معماری، ساختار بایت‌ها، فرمول‌ها، مثال‌های عددی هگز (حل‌شده با دست)، الگوریتم‌های مفهومی و چک‌لیستِ دقیق هر ۴ فاز را یاد می‌گیری تا هر ماژول را با دستِ خودت بنویسی و عمیق بفهمی.
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="فهرست مطالب">
+      <div class="toc-title">فهرست فصل‌ها</div>
+      <ol>
+        <li><a href="#ch1">فصل ۱: پیش‌نیازها — پست برق دیجیتال و چرایی IEC 61850</a></li>
+        <li><a href="#ch2">فصل ۲: GOOSE چیست و چرا روی لایه‌ی ۲ اترنت کار می‌کند؟</a></li>
+        <li><a href="#ch3">فصل ۳: تشریح بایت‌به‌بیت فریم GOOSE (از MAC تا APDU)</a></li>
+        <li><a href="#ch4">فصل ۴: رمزگشایی ASN.1 BER (قانون TLV) + مثال هگز با دست</a></li>
+        <li><a href="#ch5">فصل ۵: منطق stNum، sqNum، TAL و بازارسال نمایی</a></li>
+        <li><a href="#ch6">فصل ۶: فایل‌های SCL پست برق (ICD، SCD، CID) و گراف توپولوژی</a></li>
+        <li><a href="#ch7">فصل ۷: نقشه‌ی گام‌به‌گام پیاده‌سازی ۴ فاز goose-lab (بدون کد)</a></li>
+        <li><a href="#ch8">فصل ۸: ابزارها، پکیج‌ها و چک‌لیست تست و عیب‌یابی</a></li>
+      </ol>
+    </nav>
+
+    <!-- CHAPTER 1 -->
+    <section id="ch1">
+      <h2>فصل ۱: پیش‌نیازها — پست برق دیجیتال و چرایی <span class="ltr">IEC 61850</span></h2>
+      <p>
+        در پست‌های برق سنتی، هر رله‌ی حفاظتی (<span class="ltr">Protection Relay</span>) با ده‌ها رشته سیم مسی کلفت به کلید قدرت (<span class="ltr">Circuit Breaker</span>)، ترانس جریان (<span class="ltr">CT</span>) و رله‌های دیگر وصل می‌شد. اگر رله خطای اتصال کوتاه می‌دید، یک کنتاکت فیزیکی می‌بست و ولتاژ <span class="ltr">DC</span> از طریق سیم مسی به بوبین قطع (<span class="ltr">Trip Coil</span>) کلید می‌رسید. مشکل این معماری؟ کیلومترها کابل مسی، هزینه‌ی بالا، سختیِ عیب‌یابی و نبودِ خودآزماییِ پیوسته‌ی سیم‌ها.
+      </p>
+      <p>
+        استاندارد بین‌المللی <code>IEC 61850</code> برای حل همین مشکل آمد: به‌جای سیم‌کشی نقطه‌به‌نقطه، تجهیزات هوشمند الکترونیکی به نام <strong><span class="ltr">IED</span></strong> (<span class="ltr">Intelligent Electronic Device</span> — مثل رله‌های مدرن زیمنس، ABB یا موج نیرو) به یک شبکه‌ی اترنت صنعتی وصل می‌شوند و پیام‌ها را دیجیتالی ردوبدل می‌کنند.
+      </p>
+
+      <h3>سه خانواده‌ی اصلی ترافیک در <span class="ltr">IEC 61850</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>پروتکل</th>
+            <th>کاربرد در پست برق</th>
+            <th>لایه‌ی شبکه</th>
+            <th>محدودیت زمان (Latency)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>MMS</code></td>
+            <td>ارتباط رله‌ها با اتاق کنترل (SCADA/HMI)، خواندن اندازه‌گیری‌ها و ثبت لاگ</td>
+            <td>TCP/IP (لایه‌ی ۴ و ۷)</td>
+            <td>۱۰۰ تا ۱۰۰۰ میلی‌ثانیه (غیربحرانی)</td>
+          </tr>
+          <tr>
+            <td><code>GOOSE</code></td>
+            <td>فرمان قطع فوری (Trip)، اینترلاک کلیدها و اعلام وضعیت بحرانی بین IEDها</td>
+            <td>مستقیم روی Ethernet (لایه‌ی ۲)</td>
+            <td><strong>زیر ۳ میلی‌ثانیه</strong> (بسیار بحرانی!)</td>
+          </tr>
+          <tr>
+            <td><code>SV</code> (Sampled Values)</td>
+            <td>ارسال نمونه‌های لحظه‌ای موج جریان و ولتاژ (۴۰۰۰ یا ۴۸۰۰ نمونه در ثانیه)</td>
+            <td>مستقیم روی Ethernet (لایه‌ی ۲)</td>
+            <td>زیر ۳ میلی‌ثانیه (جریان پیوسته)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="ch2">
+      <h2>فصل ۲: <span class="ltr">GOOSE</span> چیست و چرا از <span class="ltr">TCP/IP</span> استفاده نمی‌کند؟</h2>
+      <p>
+        واژه‌ی <code>GOOSE</code> مخفف <span class="ltr">Generic Object-Oriented Substation Event</span> است. وقتی یک رله اتصال کوتاه ۵۰ کیلوآمپری را تشخیص می‌دهد، کمتر از چند میلی‌ثانیه وقت دارد تا فرمان قطع را به کلید برساند؛ وگرنه ترانسفورماتور چند میلیون دلاری منفجر می‌شود!
+      </p>
+      <p>
+        چرا اینجا از <code>TCP/IP</code> استفاده نمی‌شود؟
+      </p>
+      <ul>
+        <li><strong>سربار و تأخیر غیرقطعی:</strong> TCP دست‌دادن سه‌مرحله‌ای (<span class="ltr">3-way handshake</span>)، صف‌بندی، کنترل ازدحام و زمان‌بندی غیرقابل‌پیش‌بینی دارد.</li>
+        <li><strong>معماری یک‌به‌چند (Publisher / Subscriber):</strong> وقتی یک رخداد حفاظتی پیش می‌آید، ممکن است ۵ رله‌ی دیگر هم‌زمان باید خبردار شوند. GOOSE از <strong>آدرس‌های MAC مالتی‌کست</strong> (در بازه‌ی <code>01:0C:CD:01:00:00</code> تا <code>01:0C:CD:01:01:FF</code>) استفاده می‌کند تا یک فریم هم‌زمان به همه‌ی مشترکین (<span class="ltr">Subscribers</span>) برسد.</li>
+        <li><strong>نبودن ACK و جایگزینی با بازارسال سریع:</strong> چون GOOSE روی لایه‌ی ۲ است و هیچ پاسخ تأییدی (<span class="ltr">ACK</span>) برنمی‌گردد، برای اطمینان از رسیدن پیام، فرستنده (<span class="ltr">Publisher</span>) فریم را با الگوی نمایی تندتند تکرار می‌کند (در فصل ۵ کامل می‌خوانی).</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="ch3">
+      <h2>فصل ۳: تشریح بایت‌به‌بیت فریم <span class="ltr">GOOSE</span> (از <span class="ltr">MAC</span> تا <span class="ltr">APDU</span>)</h2>
+      <p>
+        برای اینکه در فاز ۱ پارسر بنویسی، باید دقیقاً بدانی هر بایت از فریم خام اترنت چه معنایی دارد. یک فریم GOOSE دقیقاً از ۴ بخش پشت‌سرهم تشکیل شده است:
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 880 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ساختار فریم اترنت GOOSE">
+          <!-- Ethernet Header -->
+          <rect x="10" y="20" width="110" height="70" class="box-shade"/>
+          <text x="65" y="48" text-anchor="middle" font-size="13" font-weight="bold">Dst MAC</text>
+          <text x="65" y="68" text-anchor="middle" font-size="11" class="mono">6 bytes</text>
+          <text x="65" y="83" text-anchor="middle" font-size="10" class="mono">01:0C:CD:01:..</text>
+
+          <rect x="120" y="20" width="95" height="70" class="box-shade"/>
+          <text x="167" y="48" text-anchor="middle" font-size="13" font-weight="bold">Src MAC</text>
+          <text x="167" y="68" text-anchor="middle" font-size="11" class="mono">6 bytes</text>
+
+          <rect x="215" y="20" width="120" height="70" class="box"/>
+          <text x="275" y="44" text-anchor="middle" font-size="12" font-weight="bold">802.1Q VLAN</text>
+          <text x="275" y="62" text-anchor="middle" font-size="11" class="mono">4 bytes (اختیاری)</text>
+          <text x="275" y="79" text-anchor="middle" font-size="10" class="mono">TPID: 0x8100</text>
+
+          <rect x="335" y="20" width="95" height="70" class="box-shade"/>
+          <text x="382" y="48" text-anchor="middle" font-size="12" font-weight="bold">EtherType</text>
+          <text x="382" y="68" text-anchor="middle" font-size="11" class="mono">0x88B8</text>
+          <text x="382" y="83" text-anchor="middle" font-size="10" class="mono">2 bytes</text>
+
+          <!-- GOOSE 8-byte Header -->
+          <rect x="430" y="20" width="175" height="70" class="box"/>
+          <text x="517" y="42" text-anchor="middle" font-size="12" font-weight="bold">GOOSE Header (8 B)</text>
+          <text x="517" y="60" text-anchor="middle" font-size="10" class="mono">APPID (2B) | Length (2B)</text>
+          <text x="517" y="77" text-anchor="middle" font-size="10" class="mono">Res1 (2B) | Res2 (2B)</text>
+
+          <!-- GOOSE APDU -->
+          <rect x="605" y="20" width="265" height="70" class="box-shade"/>
+          <text x="737" y="46" text-anchor="middle" font-size="13" font-weight="bold">GOOSE APDU (ASN.1 BER)</text>
+          <text x="737" y="66" text-anchor="middle" font-size="11" class="mono">Tag 0x61 + Length + فیلدها</text>
+          <text x="737" y="82" text-anchor="middle" font-size="10" class="mono">gocbRef, stNum, sqNum, allData...</text>
+
+          <!-- Brackets below -->
+          <path d="M 10 105 L 10 118 L 428 118 L 428 105" class="line"/>
+          <text x="219" y="138" text-anchor="middle" font-size="13">هدر اترنت لایه‌ی ۲ (۱۴ یا ۱۸ بایت)</text>
+
+          <path d="M 432 105 L 432 118 L 870 118 L 870 105" class="line"/>
+          <text x="651" y="138" text-anchor="middle" font-size="13">بدنه‌ی پروتکل GOOSE (۸ بایت هدر ثابت + APDU کدگذاری‌شده)</text>
+        </svg>
+        <figcaption>شکل ۱: کالبدشکافی یک فریم کامل GOOSE روی لایه‌ی ۲ اترنت</figcaption>
+      </figure>
+
+      <h3>جزئیات هدر ثابت ۸ بایتی <span class="ltr">GOOSE</span> (بلافاصله بعد از <code>0x88B8</code>)</h3>
+      <p>
+        دقت کن! همه‌ی اعداد چندبایتی در شبکه به‌صورت <strong><span class="ltr">Big-Endian</span></strong> (بایت پرارزش اول) ارسال می‌شوند:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>آفست</th>
+            <th>اندازه</th>
+            <th>نام فیلد</th>
+            <th>توضیح مهندسی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>0..1</code></td>
+            <td>۲ بایت</td>
+            <td><code>APPID</code></td>
+            <td>شناسه‌ی اپلیکیشن GOOSE (معمولاً بین <code>0x0000</code> تا <code>0x3FFF</code>). برای فیلتر کردن سریع در سخت‌افزار IED.</td>
+          </tr>
+          <tr>
+            <td><code>2..3</code></td>
+            <td>۲ بایت</td>
+            <td><code>Length</code></td>
+            <td>طول کل پیام GOOSE شامل همین ۸ بایت هدر + کل بایت‌های <code>APDU</code> (پس حداقل ۸ است).</td>
+          </tr>
+          <tr>
+            <td><code>4..5</code></td>
+            <td>۲ بایت</td>
+            <td><code>Reserved 1</code></td>
+            <td>در حالت عادی <code>0x0000</code> (در استاندارد امنیتی IEC 62351-6 برای نشانگر امضای دیجیتال استفاده می‌شود).</td>
+          </tr>
+          <tr>
+            <td><code>6..7</code></td>
+            <td>۲ بایت</td>
+            <td><code>Reserved 2</code></td>
+            <td>در حالت عادی <code>0x0000</code> (در IEC 62351-6 بخشی از هدر امنیتی).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="callout-title">تله‌ی رایج در فاز ۱ (تگ VLAN 802.1Q)</div>
+        بعضی فریم‌های GOOSE دارای تگ <code>802.1Q</code> (۴ بایت اضافه با <code>EtherType = 0x8100</code> قبل از <code>0x88B8</code>) هستند و بعضی نیستند! اگر در پارسرت همیشه بایت ۱۲ را به‌عنوان EtherType فرض کنی، روی فریم‌های VLANدار خراب می‌شود. پس پارسرت باید اول چک کند آیا لایه‌ی <code>Dot1Q</code> وجود دارد یا نه، و سپس به دنبال <code>0x88B8</code> بگردد.
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="ch4">
+      <h2>فصل ۴: رمزگشایی <span class="ltr">ASN.1 BER</span> (قانون <span class="ltr">TLV</span>) + مثال هگز با دست</h2>
+      <p>
+        بخش <code>APDU</code> در GOOSE متن ساده یا JSON نیست! با قاعده‌ای به نام <strong><span class="ltr">ASN.1 BER</span></strong> (<span class="ltr">Basic Encoding Rules</span>) کدگذاری شده که کل فلسفه‌اش یک سه‌تایی ساده است: <strong><span class="ltr">TLV</span> = <span class="ltr">Tag</span> + <span class="ltr">Length</span> + <span class="ltr">Value</span></strong>.
+      </p>
+
+      <h3>۱. چگونه <span class="ltr">Length</span> را در <span class="ltr">BER</span> بخوانیم؟</h3>
+      <ul>
+        <li><strong>حالت کوتاه (Short Form):</strong> اگر بایت طول کمتر از <code>0x80</code> (یعنی ۱۲۸) باشد، خود همان عدد طول <code>Value</code> به بایت است. مثلاً <code>0x05</code> یعنی ۵ بایت داده داریم.</li>
+        <li><strong>حالت بلند (Long Form):</strong> اگر بیت پرارزش بایت طول برابر ۱ باشد (یعنی <code>>= 0x80</code>)، ۷ بیت پایینی آن می‌گوید <em>چند بایتِ بعدی</em> عدد طول را می‌سازند!
+          <ul>
+            <li>مثال: <code>0x81 0x9A</code> ← یعنی «۱ بایت بعدی طول است»، پس طول برابر <code>0x9A = 154</code> بایت است.</li>
+            <li>مثال: <code>0x82 0x01 0x20</code> ← یعنی «۲ بایت بعدی طول است»، پس طول برابر <code>0x0120 = 288</code> بایت است.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>۲. جدول تگ‌های استاندارد داخل <code>goosePdu</code> (تگ ریشه: <code>0x61</code>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>تگ (Hex)</th>
+            <th>نام فیلد</th>
+            <th>نوع داده</th>
+            <th>معنی و کاربرد در پروژه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>0x80</code></td><td><code>gocbRef</code></td><td>رشته ASCII</td><td>مرجع بلاک کنترلی GOOSE (مثلاً <code>IED1/LLN0$GO$gcb01</code>)</td></tr>
+          <tr><td><code>0x81</code></td><td><code>timeAllowedtoLive</code></td><td>عدد صحیح بدون علامت</td><td>حداکثر زمان اعتبار این پیام بر حسب میلی‌ثانیه (TAL)</td></tr>
+          <tr><td><code>0x82</code></td><td><code>datSet</code></td><td>رشته ASCII</td><td>نام مجموعه‌داده‌ای (DataSet) که ارسال می‌شود</td></tr>
+          <tr><td><code>0x83</code></td><td><code>goID</code></td><td>رشته ASCII (اختیاری)</td><td>شناسه‌ی خوانای پیام GOOSE</td></tr>
+          <tr><td><code>0x84</code></td><td><code>t</code></td><td>۸ بایت UTC Timestamp</td><td>زمانِ دقیقِ آخرین تغییر وضعیت (۴ بایت ثانیه + ۳ بایت کسر ثانیه + ۱ بایت کیفیت زمان)</td></tr>
+          <tr><td><code>0x85</code></td><td><code>stNum</code></td><td>عدد صحیح بدون علامت</td><td><strong>شمارنده‌ی تغییر وضعیت</strong> (با هر رویداد واقعی ۱ واحد زیاد می‌شود)</td></tr>
+          <tr><td><code>0x86</code></td><td><code>sqNum</code></td><td>عدد صحیح بدون علامت</td><td><strong>شمارنده‌ی تکرار</strong> (پس از تغییر، با هر بازارسال ۱ واحد زیاد می‌شود)</td></tr>
+          <tr><td><code>0x87</code></td><td><code>simulation</code></td><td>بولی (۱ بایت)</td><td><code>0x00</code> = واقعی، غیرصفر = حالت تست/شبیه‌سازی</td></tr>
+          <tr><td><code>0x88</code></td><td><code>confRev</code></td><td>عدد صحیح بدون علامت</td><td>نسخه‌ی پیکربندی DataSet</td></tr>
+          <tr><td><code>0x89</code></td><td><code>ndsCom</code></td><td>بولی (۱ بایت)</td><td>آیا نیاز به پیکربندی (Needs Commissioning) دارد؟</td></tr>
+          <tr><td><code>0x8A</code></td><td><code>numDatSetEntries</code></td><td>عدد صحیح بدون علامت</td><td>تعداد عضوهای داخل <code>allData</code></td></tr>
+          <tr><td><code>0xAB</code></td><td><code>allData</code></td><td>ساختار تودرتو (Constructed)</td><td>مقادیر واقعی رله! (مثلاً بولیِ Trip با تگ <code>0x83</code>، BitString کیفیت با تگ <code>0x84</code>، عدد صحیح <code>0x85</code> و...)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>۳. مثال عملی رمزگشایی هگز با دست (تمرین طلایی!)</h3>
+      <p>فرض کن ابتدای بایت‌های <code>APDU</code> یک فریم GOOSE این‌گونه است:</p>
+      <div class="hex-box">61 28  80 09 49 45 44 31 2F 4C 4C 4E 30  81 02 07 D0  85 01 03  86 01 00  AB 06 83 01 01 84 02 03 00</div>
+      <p>حالا با هم قدم‌به‌قدم رمزگشایی‌اش می‌کنیم:</p>
+      <ol>
+        <li><code>61 28</code> ← تگ ریشه‌ی <code>goosePdu</code> است با طول <code>0x28 = 40</code> بایت.</li>
+        <li><code>80 09 [49 45 44 31 2F 4C 4C 4E 30]</code> ← تگ <code>0x80</code> یعنی <code>gocbRef</code>، طول ۹ بایت، متن ASCII می‌شود: <code>IED1/LLN0</code>.</li>
+        <li><code>81 02 [07 D0]</code> ← تگ <code>0x81</code> یعنی <code>timeAllowedtoLive</code>، طول ۲ بایت، عدد <code>0x07D0 = 2000</code> میلی‌ثانیه (۲ ثانیه).</li>
+        <li><code>85 01 [03]</code> ← تگ <code>0x85</code> یعنی <code>stNum = 3</code> (سومین تغییر وضعیت).</li>
+        <li><code>86 01 [00]</code> ← تگ <code>0x86</code> یعنی <code>sqNum = 0</code> (اولین فریم بلافاصله پس از تغییر!).</li>
+        <li><code>AB 06 [...]</code> ← تگ <code>0xAB</code> یعنی <code>allData</code> با طول ۶ بایت که خودش دو عضو TLV دارد:
+          <ul>
+            <li><code>83 01 01</code> ← عضو اول: تگ <code>0x83</code> (Boolean)، طول ۱ بایت، مقدار <code>0x01 = True</code> (یعنی فرمان قطع فعال شد!).</li>
+            <li><code>84 02 03 00</code> ← عضو دوم: تگ <code>0x84</code> (BitString)، طول ۲ بایت (بایت اول تعداد بیت‌های padding = ۳، بایت دوم بیت‌های کیفیت).</li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        <strong>می‌بینی چقدر منطقی و سرراست است؟</strong> تمام کار پارسرت در فاز ۱ دقیقاً همین حلقه‌ی خواندن <code>(Tag, Length, Value)</code> روی یک آرایه بایت است!
+      </p>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="ch5">
+      <h2>فصل ۵: منطق <code>stNum</code>، <code>sqNum</code>، <code>TAL</code> و بازارسال نمایی</h2>
+      <p>
+        یکی از زیباترین ایده‌های مهندسی کنترل/شبکه در GOOSE همین مکانیزم دوشمارنده‌ای است که هم <strong>سرعت زیر ۳ میلی‌ثانیه</strong> می‌دهد و هم <strong>تشخیص قطع ارتباط و حمله‌ی Replay</strong> را ممکن می‌کند:
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار زمانی بازارسال نمایی GOOSE">
+          <!-- Timeline axis -->
+          <line x1="30" y1="150" x2="830" y2="150" class="line"/>
+          <polygon points="830,145 842,150 830,155" fill="var(--border)"/>
+          <text x="820" y="175" text-anchor="end" font-size="13">زمان (t)</text>
+
+          <!-- Steady state pulses -->
+          <line x1="70" y1="150" x2="70" y2="75" class="line" stroke-dasharray="4 3"/>
+          <circle cx="70" cy="75" r="5" fill="var(--border)"/>
+          <text x="70" y="55" text-anchor="middle" font-size="11" class="mono">st=4, sq=18</text>
+
+          <line x1="210" y1="150" x2="210" y2="75" class="line" stroke-dasharray="4 3"/>
+          <circle cx="210" cy="75" r="5" fill="var(--border)"/>
+          <text x="210" y="55" text-anchor="middle" font-size="11" class="mono">st=4, sq=19</text>
+          <text x="140" y="138" text-anchor="middle" font-size="12">T0 (مثلاً 1000ms)</text>
+
+          <!-- EVENT! -->
+          <line x1="300" y1="162" x2="300" y2="35" class="line" stroke-width="2.5"/>
+          <circle cx="300" cy="35" r="7" fill="var(--border)"/>
+          <text x="300" y="22" text-anchor="middle" font-size="12" font-weight="bold">رویداد قطع (Trip)!</text>
+          <text x="300" y="182" text-anchor="middle" font-size="11" class="mono">st=5, sq=0</text>
+
+          <!-- Fast burst T1, T2, T3 -->
+          <line x1="335" y1="150" x2="335" y2="65" class="line"/>
+          <circle cx="335" cy="65" r="5" fill="var(--border)"/>
+          <text x="335" y="196" text-anchor="middle" font-size="10" class="mono">sq=1</text>
+          <text x="318" y="138" text-anchor="middle" font-size="10">T1</text>
+
+          <line x1="385" y1="150" x2="385" y2="65" class="line"/>
+          <circle cx="385" cy="65" r="5" fill="var(--border)"/>
+          <text x="385" y="182" text-anchor="middle" font-size="10" class="mono">sq=2</text>
+          <text x="360" y="138" text-anchor="middle" font-size="10">T2</text>
+
+          <line x1="475" y1="150" x2="475" y2="65" class="line"/>
+          <circle cx="475" cy="65" r="5" fill="var(--border)"/>
+          <text x="475" y="182" text-anchor="middle" font-size="10" class="mono">st=5, sq=3</text>
+          <text x="430" y="138" text-anchor="middle" font-size="10">T3</text>
+
+          <!-- Back to T0 -->
+          <line x1="660" y1="150" x2="660" y2="75" class="line" stroke-dasharray="4 3"/>
+          <circle cx="660" cy="75" r="5" fill="var(--border)"/>
+          <text x="660" y="55" text-anchor="middle" font-size="11" class="mono">st=5, sq=4</text>
+          <text x="568" y="138" text-anchor="middle" font-size="12">بازگشت به T0</text>
+
+          <line x1="800" y1="150" x2="800" y2="75" class="line" stroke-dasharray="4 3"/>
+          <circle cx="800" cy="75" r="5" fill="var(--border)"/>
+          <text x="800" y="55" text-anchor="middle" font-size="11" class="mono">st=5, sq=5</text>
+        </svg>
+        <figcaption>شکل ۲: الگوی بازارسال نمایی GOOSE — در حالت پایدار با دوره‌ی T0، و به محض تغییر وضعیت، انفجار سریع با T1 &lt; T2 &lt; T3</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>حالت پایدار (Heartbeat):</strong> وقتی هیچ اتفاقی نیفتاده، رله هر <code>T0</code> (مثلاً هر ۱۰۰۰ میلی‌ثانیه) یک فریم تکراری می‌فرستد تا بگوید «من زنده‌ام!». در این حالت <code>stNum</code> ثابت می‌ماند و <code>sqNum</code> یکی‌یکی بالا می‌رود (۱، ۲، ۳...).</li>
+        <li><strong>لحظه‌ی تغییر وضعیت (Event):</strong> به محض تغییر یک بیت در <code>allData</code>، عدد <code>stNum</code> یک واحد زیاد می‌شود و <code>sqNum</code> به <code>0</code> ریست می‌شود! فریم اول فوری ارسال می‌شود و سپس با فواصل نمایی (مثلاً ۲ms، ۴ms، ۸ms، ۱۶ms...) تکرار می‌شود تا دوباره به <code>T0</code> برسد.</li>
+        <li><strong>نظارت با <code>timeAllowedtoLive</code> (TAL):</strong> معمولاً <code>TAL = 2 × T0</code> تنظیم می‌شود. اگر گیرنده تا پایان <code>TAL</code> هیچ فریم جدیدی نگیرد، آلارم <strong>«از دست رفتن ارتباط GOOSE»</strong> می‌دهد.</li>
+        <li><strong>نکته‌ی امنیتی (پُل به امنیت OT!):</strong> چون GOOSE رمزنگاری ندارد، اگر مهاجمی یک فریم با <code>stNum</code> خیلی بزرگ‌تر (مثلاً <code>stNum + 100</code>) تزریق کند (<span class="ltr">Spoofing / Injection</span>)، رله‌ی گیرنده فریم‌های واقعیِ بعدی را چون <code>stNum</code> کمتری دارند دور می‌ریزد (حمله‌ی DoS روی حفاظت پست!). همین منطق را در فاز ۲ می‌توانی تست و شبیه‌سازی کنی!</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section id="ch6">
+      <h2>فصل ۶: فایل‌های <span class="ltr">SCL</span> پست برق و گراف توپولوژی</h2>
+      <p>
+        در فاز ۳ پروژه قرار است فایل‌های پیکربندی پست برق به نام <strong><span class="ltr">SCL</span></strong> (<span class="ltr">Substation Configuration Description Language</span>) را بخوانی. این فایل‌ها در واقع فایل‌های <strong>XML استاندارد</strong> هستند که نقشه‌ی کامل کل پست را توصیف می‌کنند:
+      </p>
+      <ul>
+        <li><code>.ICD</code> — فایل توانایی یک IED خام (تولیدشده توسط سازنده‌ی رله).</li>
+        <li><code>.SCD</code> — <strong>فایل جامع کل پست برق</strong>: شامل همه‌ی IEDها، آدرس‌های شبکه، همه‌ی بلاک‌های <code>GSEControl</code> (فرستنده‌ها) و بخش <code>Inputs / ExtRef</code> (گیرنده‌ها).</li>
+        <li><code>.CID</code> — فایل پیکربندی نهایی که روی یک IED خاص بارگذاری می‌شود.</li>
+      </ul>
+
+      <figure>
+        <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سلسله‌مراتب XML در فایل SCD">
+          <rect x="330" y="12" width="160" height="36" class="box-shade"/>
+          <text x="410" y="35" text-anchor="middle" font-size="13" font-weight="bold" class="mono">&lt;SCL&gt;</text>
+
+          <line x1="410" y1="48" x2="410" y2="70" class="line"/>
+          <line x1="150" y1="70" x2="670" y2="70" class="line"/>
+          <line x1="150" y1="70" x2="150" y2="90" class="line"/>
+          <line x1="410" y1="70" x2="410" y2="90" class="line"/>
+          <line x1="670" y1="70" x2="670" y2="90" class="line"/>
+
+          <rect x="55" y="90" width="190" height="68" class="box"/>
+          <text x="150" y="114" text-anchor="middle" font-size="12" font-weight="bold" class="mono">&lt;Communication&gt;</text>
+          <text x="150" y="134" text-anchor="middle" font-size="11">تگ &lt;GSE&gt;: MAC مالتی‌کست،</text>
+          <text x="150" y="149" text-anchor="middle" font-size="11">APPID و VLAN-ID هر فرستنده</text>
+
+          <rect x="305" y="90" width="210" height="68" class="box"/>
+          <text x="410" y="114" text-anchor="middle" font-size="12" font-weight="bold" class="mono">&lt;IED&gt; (فرستنده)</text>
+          <text x="410" y="134" text-anchor="middle" font-size="11">تگ &lt;GSEControl&gt; و &lt;DataSet&gt;</text>
+          <text x="410" y="149" text-anchor="middle" font-size="11">تعریف پیام‌هایی که منتشر می‌کند</text>
+
+          <rect x="565" y="90" width="210" height="68" class="box"/>
+          <text x="670" y="114" text-anchor="middle" font-size="12" font-weight="bold" class="mono">&lt;IED&gt; (گیرنده)</text>
+          <text x="670" y="134" text-anchor="middle" font-size="11">تگ &lt;Inputs&gt; ← &lt;ExtRef&gt;</text>
+          <text x="670" y="149" text-anchor="middle" font-size="11">صفت iedName = فرستنده‌ی هدف!</text>
+        </svg>
+        <figcaption>شکل ۳: سه تگ کلیدی در فایل SCD برای استخراج گراف «کی به کی GOOSE می‌فرستد؟»</figcaption>
+      </figure>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section id="ch7">
+      <h2>فصل ۷: نقشه‌ی گام‌به‌گام پیاده‌سازی ۴ فاز <span class="ltr">goose-lab</span> (بدون کد آماده)</h2>
+      <p>
+        این فصل دقیقاً <strong>طرح مهندسی تو</strong> برای نوشتن کد است. هر فاز را به ترتیب جلو ببر و تا تست‌های یک فاز سبز نشده سراغ فاز بعدی نرو:
+      </p>
+
+      <h3>فاز ۱: ساخت پارسر فریم GOOSE (<code>src/goose_parser.py</code> + <code>tests/test_parser.py</code>)</h3>
+      <ol>
+        <li><strong>تهیه‌ی نمونه‌ی واقعی:</strong> یک فایل <code>.pcap</code> کوچک از ترافیک GOOSE (از نمونه‌های رسمی Wireshark SampleCaptures یا ساخت دستی چند فریم در پایتون) داخل پوشه‌ی <code>frames/</code> بگذار و اول با <strong>Wireshark</strong> بازش کن تا با چشم خودت فیلدها را ببینی.</li>
+        <li><strong>طراحی ساختار داده:</strong> یک <code>dataclass</code> (مثلاً <code>GooseFrame</code>) تعریف کن با فیلدهای: <code>src_mac</code>، <code>dst_mac</code>، <code>vlan_id</code>، <code>appid</code>، <code>length</code>، <code>gocb_ref</code>، <code>tal_ms</code>، <code>dat_set</code>، <code>go_id</code>، <code>timestamp</code>، <code>st_num</code>، <code>sq_num</code>، <code>simulation</code>، <code>conf_rev</code>، <code>all_data</code>.</li>
+        <li><strong>نوشتن تابع خواندن TLV:</strong> تابعی بنویس که یک <code>bytes</code> و یک <code>offset</code> بگیرد و سه‌تایی <code>(tag, value_bytes, next_offset)</code> را برگرداند (هر دو حالت Short Form و Long Form طول BER را پشتیبانی کند).</li>
+        <li><strong>استخراج فریم با <code>scapy</code>:</strong> با <code>rdpcap()</code> فایل را بخوان، فریم‌هایی را که <code>Ether.type == 0x88B8</code> (یا بعد از <code>Dot1Q</code> برابر <code>0x88B8</code>) هستند فیلتر کن، ۸ بایت هدر ثابت را با <code>struct.unpack("!HHHH", ...)</code> جدا کن، و بقیه را بده به پارسر BER خودت.</li>
+        <li><strong>راستی‌آزمایی با تست واحد:</strong> خروجی پارسرت را برای ۲–۳ فریم با مقادیری که Wireshark نشان می‌دهد مقایسه کن و برایش تست <code>pytest</code> بنویس (شامل تست فریم با VLAN، بدون VLAN، و فریم خراب/ناقص).</li>
+      </ol>
+
+      <h3>فاز ۲: آزمایشگاه تأخیر، جیتر و نظارت TAL (<code>src/latency_lab.py</code>)</h3>
+      <ol>
+        <li><strong>شبیه‌ساز Publisher / Subscriber:</strong> دو اسکریپت یا دو Thread بساز (روی Loopback یا یک فایل pcap شبیه‌سازی‌شده با timestamp دقیق <code>time.perf_counter_ns()</code>):
+          <ul>
+            <li>فرستنده الگوی بازارسال نمایی (<code>T1 → T2 → T3 → T0</code>) را تولید کند و هنگام تزریق یک رویداد، <code>stNum</code> را زیاد و <code>sqNum</code> را صفر کند.</li>
+            <li>گیرنده برای هر <code>gocbRef</code> آخرین <code>(stNum, sqNum, last_seen_time)</code> را نگه دارد.</li>
+          </ul>
+        </li>
+        <li><strong>محاسبه‌ی متریک‌ها:</strong>
+          <ul>
+            <li>تأخیر انتها‌به‌انتها (End-to-End Latency) و <strong>جیتر (Jitter)</strong> = انحراف معیار اختلاف زمان رسیدن فریم‌ها.</li>
+            <li>آیا هیچ فریمی از سقف ۳ میلی‌ثانیه استاندارد رد شد؟ (محاسبه‌ی صدک‌های P50، P95، P99).</li>
+            <li>تشخیص <strong>انقضای TAL</strong> (قطع ارتباط) و تشخیص <strong>ناهنجاری شمارنده</strong> (مثلاً پرش ناگهانی <code>stNum</code> یا بازگشت به عقبِ <code>sqNum</code>).</li>
+          </ul>
+        </li>
+        <li><strong>خروجی تصویری:</strong> با <code>matplotlib</code> هیستوگرام تأخیر و نمودار زمانی <code>stNum/sqNum</code> را در پوشه‌ی <code>analysis/</code> ذخیره کن.</li>
+      </ol>
+
+      <h3>فاز ۳: پارسر فایل‌های SCL و گراف توپولوژی پست (<code>src/scl_parser.py</code>)</h3>
+      <ol>
+        <li><strong>خواندن XML با Namespace:</strong> از کتابخانه‌ی داخلی <code>xml.etree.ElementTree</code> استفاده کن. <em>نکته‌ی مهم:</em> فایل‌های SCL همیشه Namespace دارند (<code>http://www.iec.ch/61850/2003/SCL</code>)؛ پس موقع جست‌وجوی تگ‌ها باید Namespace را در نظر بگیری.</li>
+        <li><strong>استخراج گره‌ها و یال‌ها:</strong>
+          <ul>
+            <li>هر تگ <code>&lt;IED name="..."&gt;</code> یک <strong>گره (Node)</strong> در گراف است.</li>
+            <li>درون هر IED، تگ‌های <code>&lt;ExtRef iedName="SOURCE_IED" ...&gt;</code> نشان می‌دهند که این IED مشترکِ کدام فرستنده است ← پس یک <strong>یال جهت‌دار</strong> از <code>SOURCE_IED</code> به این IED بکش!</li>
+            <li>اطلاعات <code>APPID</code> و <code>MAC</code> را از بخش <code>&lt;Communication&gt;/&lt;SubNetwork&gt;/&lt;ConnectedAP&gt;/&lt;GSE&gt;</code> به برچسب یال اضافه کن.</li>
+          </ul>
+        </li>
+        <li><strong>رسم و تحلیل گراف با <code>networkx</code>:</strong> گراف جهت‌دار (<code>DiGraph</code>) بساز، گره‌های حیاتی (بیشترین درجه‌ی خروجی = نقطه‌ی آسیب‌پذیری تک‌نقطه‌ای!) را پیدا کن و تصویر گراف را ذخیره کن.</li>
+      </ol>
+
+      <h3>فاز ۴: گزارش فنی و دمو (<code>docs/report.md</code>)</h3>
+      <p>
+        در پایان، یافته‌های ۳ فاز (ساختار فریم، نمودارهای تأخیر/جیتر، گراف پست و نکته‌های امنیتی GOOSE) را در یک گزارش ۳ تا ۵ صفحه‌ای تمیز به انگلیسی (برای پورتفولیو و اپلای آلمان) جمع‌بندی کن و در <code>README.md</code> لینک بده.
+      </p>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section id="ch8">
+      <h2>فصل ۸: ابزارها، پکیج‌ها و چک‌لیست شروع</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ابزار / کتابخانه</th>
+            <th>فاز استفاده</th>
+            <th>نقش در پروژه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Wireshark</code></td><td>همه‌ی فازها</td><td>مرجع طلایی (Ground Truth) برای مقایسه با خروجی پارسر خودت</td></tr>
+          <tr><td><code>scapy</code></td><td>فاز ۱ و ۲</td><td>خواندن/ساختن فریم‌های لایه‌ی ۲ اترنت و فایل‌های <code>.pcap</code></td></tr>
+          <tr><td><code>struct</code> (داخلی پایتون)</td><td>فاز ۱</td><td>باز کردن هدر ۸ بایتی Big-Endian (<code>!HHHH</code>)</td></tr>
+          <tr><td><code>pytest</code></td><td>فاز ۱ تا ۳</td><td>تست خودکار پارسر، لبه-حالت‌های BER و شمارنده‌ها</td></tr>
+          <tr><td><code>matplotlib</code></td><td>فاز ۲ و ۳</td><td>رسم هیستوگرام تأخیر، جیتر و خروجی گراف</td></tr>
+          <tr><td><code>xml.etree.ElementTree</code> + <code>networkx</code></td><td>فاز ۳</td><td>خواندن فایل‌های <code>.scd</code> و ساخت/تحلیل گراف توپولوژی</td></tr>
+        </tbody>
+      </table>
+
+      <h3>چک‌لیست عملی شروع کار تو</h3>
+      <ul class="checklist">
+        <li>محیط مجازی <code>venv</code> را فعال کن و پکیج‌های <code>scapy</code>، <code>pytest</code>، <code>networkx</code> و <code>matplotlib</code> را نصب و در <code>requirements.txt</code> ثبت کن.</li>
+        <li>یک فایل نمونه <code>.pcap</code> از ترافیک GOOSE در <code>frames/</code> قرار بده و در Wireshark فیلدهای <code>APPID</code>، <code>stNum</code>، <code>sqNum</code> و <code>allData</code> را ببین.</li>
+        <li>بدون نگاه کردن به کد آماده، فقط تابع رمزگشای <code>BER TLV</code> را بنویس و با مثال هگز فصل ۴ تستش کن.</li>
+        <li>پارسر کامل <code>src/goose_parser.py</code> را تکمیل کن و اولین <code>pytest</code> سبزت را بگیر!</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const key = 'goose-guide-theme';
+      const root = document.documentElement;
+      const saved = localStorage.getItem(key);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.setAttribute('data-theme', 'dark');
+      }
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+      });
+    })();
+  </script>
+</body>
+</html>

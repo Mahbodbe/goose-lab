@@ -21,7 +21,7 @@ visualizes substation topology from SCL configuration files.
 | Phase | Goal | Status |
 |-------|------|--------|
 | 1 — Parser | Parse raw GOOSE frames (`EtherType 0x88B8`, `stNum`/`sqNum`, `allData`) with scapy + unit tests | ✅ done |
-| 2 — Latency lab | Multicast simulation, end-to-end latency/jitter histograms, `timeAllowedToLive` supervision | ⬜ not started |
+| 2 — Latency lab | Multicast simulation, end-to-end latency/jitter histograms, `timeAllowedToLive` supervision | ✅ done |
 | 3 — SCL graph | Parse substation SCL files, draw the topology with networkx | ⬜ not started |
 | 4 — Report | 3–5 page report + demo video | ⬜ not started |
 
