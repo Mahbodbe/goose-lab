@@ -22,7 +22,7 @@ visualizes substation topology from SCL configuration files.
 |-------|------|--------|
 | 1 — Parser | Parse raw GOOSE frames (`EtherType 0x88B8`, `stNum`/`sqNum`, `allData`) with scapy + unit tests | ✅ done |
 | 2 — Latency lab | Multicast simulation, end-to-end latency/jitter histograms, `timeAllowedToLive` supervision | ✅ done |
-| 3 — SCL graph | Parse substation SCL files, draw the topology with networkx | ⬜ not started |
+| 3 — SCL graph | Parse substation SCL files, draw the topology with networkx | ✅ done |
 | 4 — Report | 3–5 page report + demo video | ⬜ not started |
 
 ## Layout
@@ -58,6 +58,18 @@ for scapy to see the network card.)
 ```bash
 python -m pytest -v
 ```
+
+## Results
+
+### Phase 2 — GOOSE Latency & Retransmission Timeline
+
+![GOOSE End-to-End Latency Distribution](docs/images/latency_hist.png)
+
+![GOOSE Counter Timeline](docs/images/counter_timeline.png)
+
+### Phase 3 — Substation SCL Topology
+
+![Substation SCL Topology](docs/images/scl_topology.png)
 
 ## Author
 
