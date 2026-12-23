@@ -1,7 +1,6 @@
 # goose-lab — GOOSE / IEC 61850 Protocol Analyzer
 
-> 🚧 **Status: just getting started.** This repo is a fresh scaffold — folders, docs and
-> roadmap are in place, the implementation is ahead of us. Follow along as it grows.
+> ✅ **Status: complete.** All 4 phases implemented and verified (`21` unit tests passing) — see [docs/report.md](docs/report.md) for the full technical report.
 
 A hands-on lab for understanding and analyzing **GOOSE**
 (Generic Object-Oriented Substation Event) messaging from **IEC 61850** —
